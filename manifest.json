@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Markdown Viewer (GitHub style)",
+  "version": "1.1.0",
+  "description": "Renders open .md / .markdown files in the browser with GitHub styling and syntax highlighting.",
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*.md",
+        "file:///*.markdown",
+        "file:///*.mdown",
+        "file:///*.mkd",
+        "*://*/*.md",
+        "*://*/*.markdown"
+      ],
+      "css": ["src/content.css"],
+      "js": [
+        "vendor/dompurify.min.js",
+        "vendor/marked.min.js",
+        "vendor/highlight.min.js",
+        "src/defaults.js",
+        "src/content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["vendor/themes/*.css"],
+      "matches": ["file:///*", "*://*/*"]
+    }
+  ]
+}

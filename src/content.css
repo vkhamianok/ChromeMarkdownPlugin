@@ -1,0 +1,21 @@
+/* Page layout only. The theme (.markdown-body: colors, background, typography)
+   is injected at runtime from vendor/themes/*.css, and the column width and
+   centering are set inline in content.js to override the theme's margin. */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.markdown-body {
+  box-sizing: border-box;
+  min-width: 200px;
+  padding: 45px;
+}
+
+@media (max-width: 767px) {
+  .markdown-body {
+    padding: 15px;
+  }
+}
