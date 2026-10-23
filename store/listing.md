@@ -47,6 +47,7 @@ Open source (MIT): https://github.com/vkhamianok/ChromeMarkdownPlugin
 | Store icon 128×128 | `icons/icon128.png` |
 | Screenshots 1280×800 | `screenshot-1-light.png`, `screenshot-2-diagrams.png`, `screenshot-3-viewer.png`, `screenshot-4-options.png` |
 | Small promo tile 440×280 | `promo-small-440x280.png` |
+| Marquee promo tile 1400×560 | `promo-marquee-1400x560.png` |
 
 **Homepage URL:** https://github.com/vkhamianok/ChromeMarkdownPlugin
 
