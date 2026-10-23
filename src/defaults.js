@@ -4,6 +4,6 @@ const MARKDOWN_SETTINGS_DEFAULTS = {
   highlight: true,
   maxWidth: 980, // px, width of the text column
   mermaid: true,
-  plantuml: true,
+  plantuml: false, // opt-in: it sends diagram text to plantumlServer
   plantumlServer: "https://www.plantuml.com/plantuml", // receives the diagram source
 };

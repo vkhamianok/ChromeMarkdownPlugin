@@ -68,13 +68,19 @@ fieldset label {
   gap: 10px;
 }
 
-input[type="number"] {
+input[type="number"],
+input[type="url"] {
   width: 90px;
   padding: 5px 8px;
   color: var(--fg);
   background-color: var(--bg);
   border: 1px solid var(--border);
   border-radius: 6px;
+}
+
+input[type="url"] {
+  flex: 1;
+  min-width: 0;
 }
 
 input[type="radio"],
