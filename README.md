@@ -25,10 +25,42 @@ options**. Available options:
 
 - **Theme** — follow system / always light / always dark.
 - **Syntax highlighting** — enable or disable code block coloring.
+- **Mermaid diagrams** — render ` ```mermaid ` code blocks.
+- **PlantUML diagrams** — render ` ```plantuml ` / ` ```puml ` code blocks.
+- **PlantUML server** — server that renders PlantUML (default `https://www.plantuml.com/plantuml`).
 - **Maximum text width** — column width in pixels.
 
 Settings are stored in `chrome.storage.sync` and applied the next time a markdown
 file is opened.
+
+## Image sizing
+
+Images accept an Obsidian-style size suffix in the alt text: `![alt|200]` sets
+the width to 200px, and `![alt|200x100]` sets width and height. Files using this
+syntax still render everywhere else, but the suffix shows up as literal alt text
+outside this viewer, since it is not part of CommonMark or GFM.
+
+## Links and collapsed sections
+
+Headings get GitHub-style ids (`## Org tree` → `#org-tree`, repeats numbered `-1`, `-2`),
+so links to headings work as on GitHub, also when the file is opened with a `#heading` in
+the URL. Collapsed sections are plain HTML, `<details><summary>Title</summary>…</details>`
+with markdown inside (leave a blank line after `<summary>`); a link to something inside a
+collapsed section opens it.
+
+## Diagrams
+
+Mermaid diagrams are rendered locally by the bundled `vendor/mermaid.min.js`.
+
+Click any diagram to open it in a full-window viewer: the mouse wheel zooms
+around the cursor, dragging pans, double-click or `0` fits it to the window,
+`+` / `-` zoom in steps, and `Esc` or a click outside closes the viewer.
+
+PlantUML has no in-browser renderer, so the diagram source is encoded into the
+image URL and rendered by a PlantUML server. By default that is the public
+`plantuml.com` server, which means diagram text leaves your machine. For private
+documents, run your own server (`docker run -p 8080:8080 plantuml/plantuml-server`)
+and set `http://localhost:8080` in the settings, or turn PlantUML off.
 
 ## Open .md in Chrome by default (Windows)
 

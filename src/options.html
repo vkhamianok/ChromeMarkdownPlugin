@@ -24,6 +24,21 @@
         </label>
 
         <label class="row">
+          <input type="checkbox" name="mermaid" />
+          Render Mermaid diagrams
+        </label>
+
+        <label class="row">
+          <input type="checkbox" name="plantuml" />
+          Render PlantUML diagrams (source is sent to the server below)
+        </label>
+
+        <label class="row">
+          PlantUML server
+          <input type="url" name="plantumlServer" />
+        </label>
+
+        <label class="row">
           Maximum text width, px
           <input type="number" name="maxWidth" min="360" max="2000" step="10" />
         </label>

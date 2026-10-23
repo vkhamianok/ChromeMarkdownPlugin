@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 208">
+  <!-- Tab icon: the Markdown mark from icon*.png, inverted to a light card on dark browser themes. -->
+  <style>
+    .card { fill: #0d1117; stroke: #3d444d; }
+    .glyph { fill: #fff; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #f0f6fc; stroke: #f0f6fc; }
+      .glyph { fill: #0d1117; }
+    }
+  </style>
+  <rect class="card" x="4" y="44" width="200" height="120" rx="18" stroke-width="8" />
+  <path class="glyph" d="M30 138V70h20l20 25 20-25h20v68H90V99L70 124 50 99v39zm125 0l-30-33h20V70h20v35h20z" />
+</svg>

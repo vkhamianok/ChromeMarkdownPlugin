@@ -40,3 +40,28 @@ def greet(name: str) -> str:
 ## Image
 
 ![alt](icons/icon128.png)
+
+### Resized (Obsidian syntax)
+
+![alt|64](icons/icon128.png)
+
+![alt|48x48](icons/icon128.png)
+
+## Diagrams
+
+### Mermaid
+
+```mermaid
+flowchart LR
+  A[.md file] --> B[marked] --> C[DOMPurify] --> D[Rendered page]
+```
+
+### PlantUML
+
+```plantuml
+@startuml
+Browser -> Extension: open .md
+Extension -> Extension: render markdown
+Extension --> Browser: HTML page
+@enduml
+```

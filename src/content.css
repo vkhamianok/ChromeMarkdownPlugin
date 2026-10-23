@@ -19,3 +19,86 @@ body {
     padding: 15px;
   }
 }
+
+/* Diagrams. PlantUML SVGs are drawn in black on a transparent background,
+   so they get a white card to stay readable in the dark theme. */
+.markdown-body .mermaid,
+.markdown-body .plantuml-diagram {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.markdown-body .plantuml-diagram img {
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.markdown-body .mermaid > svg,
+.markdown-body .plantuml-diagram img {
+  cursor: zoom-in;
+}
+
+/* Full-window diagram viewer (content.js: createDiagramViewer). The diagram is
+   positioned and sized inline; the stage only clips it and handles the pointer. */
+.diagram-viewer {
+  box-sizing: border-box;
+  width: calc(100vw - 48px);
+  height: calc(100vh - 48px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 8px;
+}
+
+.diagram-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.diagram-viewer-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.diagram-viewer-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.diagram-viewer-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+}
+
+/* PlantUML draws black on transparent; keep the white card from the page. */
+img.diagram-viewer-content {
+  background: #fff;
+}
+
+.diagram-viewer-toolbar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.diagram-viewer-toolbar button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  font: 16px/1 system-ui, sans-serif;
+  color: ButtonText;
+  background: ButtonFace;
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 6px;
+  cursor: pointer;
+}
