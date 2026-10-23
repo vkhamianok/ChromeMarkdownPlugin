@@ -11,17 +11,26 @@ by default and can be pinned in the settings.
 2. Enable **Developer mode** (toggle in the top-right corner).
 3. Click **Load unpacked** and select this folder.
 
-## Local file access
+## Where it renders
 
-To make the extension work with files on disk (`file:///...`), open its card on
-`chrome://extensions` → **Details** and enable **Allow access to file URLs**.
-Without it Chrome does not run the content script on `file://`, and the extension
-only works for `.md` served over the network (http/https).
+After installation a welcome page opens with two switches, also available at the
+top of the settings page:
+
+- **Local files** (`file:///...`) — open the extension card on
+  `chrome://extensions` → **Details** and enable **Allow access to file URLs**.
+  Chrome requires this switch for any extension that reads files from disk, and
+  only the user can flip it; the welcome page has a button that opens the card.
+- **Websites** (http/https) — off by default. Turning it on asks Chrome for the
+  optional permission to access sites; the extension then renders pages whose
+  URL ends in `.md` or `.markdown`, such as `raw.githubusercontent.com` links.
+  Host permissions cannot be limited by path, so the prompt mentions all sites.
+  Keeping this optional means the extension installs without a broad
+  host-permission warning.
 
 ## Settings
 
 Open the extension card on `chrome://extensions` → **Details** → **Extension
-options**. Available options:
+options**. Besides the access switches above, the options are:
 
 - **Theme** — follow system / always light / always dark.
 - **Syntax highlighting** — enable or disable code block coloring.
@@ -88,6 +97,9 @@ Mermaid library, PlantUML blocks (when enabled) as images from a PlantUML server
 |------|---------|
 | `manifest.json` | Manifest V3: permissions, file list, URL patterns |
 | `src/defaults.js` | Default settings (shared across scripts) |
+| `src/background.js` | Service worker: registers the content script for websites while that permission is granted, opens the welcome page on install |
+| `src/access.js`, `src/access-ui.js` | Website and local file access: permission helpers and the switches shared by the settings and welcome pages |
+| `src/welcome.html` | Page shown after installation |
 | `src/content.js` | Reads the text, renders, sanitizes, highlights |
 | `src/content.css` | Page layout (centering, padding) |
 | `src/options.*` | Settings page |

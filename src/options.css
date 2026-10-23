@@ -6,6 +6,7 @@
   --card: #f6f8fa;
   --border: #d0d7de;
   --accent: #0969da;
+  --ok: #1a7f37;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -16,6 +17,7 @@
     --card: #161b22;
     --border: #30363d;
     --accent: #4493f8;
+    --ok: #3fb950;
   }
 }
 
@@ -86,6 +88,77 @@ input[type="url"] {
 input[type="radio"],
 input[type="checkbox"] {
   accent-color: var(--accent);
+}
+
+.lead {
+  margin: -12px 0 24px;
+  line-height: 1.5;
+}
+
+.access {
+  margin-bottom: 20px;
+}
+
+.access-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.access-item + .access-item {
+  border-top: 1px solid var(--border);
+}
+
+.access-state {
+  margin-left: 6px;
+  padding: 1px 8px;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.access-state.is-on {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+code {
+  font-size: 12px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background-color: var(--card);
+}
+
+button {
+  flex: none;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: #fff;
+  background-color: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+input.switch {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+a {
+  color: var(--accent);
 }
 
 #status {

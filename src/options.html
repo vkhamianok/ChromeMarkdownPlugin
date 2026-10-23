@@ -10,6 +10,34 @@
     <main>
       <h1>Markdown Viewer</h1>
 
+      <fieldset class="access">
+        <legend>Where to render</legend>
+
+        <div class="access-item">
+          <div>
+            <strong>Local files</strong> (file://)
+            <span id="file-access-state" class="access-state"></span>
+            <p id="file-access-hint" class="hint">
+              Chrome keeps local files off-limits until you turn on
+              <em>Allow access to file URLs</em> on the extension's card. Chrome
+              restarts the extension when you flip it, which closes this page.
+            </p>
+          </div>
+          <button type="button" id="file-access-open" hidden>Open extension card</button>
+        </div>
+
+        <label class="access-item">
+          <div>
+            <strong>Websites</strong> (http, https)
+            <p class="hint">
+              Chrome asks to allow access to all sites; the extension only acts on
+              pages whose address ends in <code>.md</code> or <code>.markdown</code>.
+            </p>
+          </div>
+          <input type="checkbox" id="web-access" class="switch" />
+        </label>
+      </fieldset>
+
       <form id="settings">
         <fieldset>
           <legend>Theme</legend>
@@ -48,6 +76,8 @@
     </main>
 
     <script src="defaults.js"></script>
+    <script src="access.js"></script>
+    <script src="access-ui.js"></script>
     <script src="options.js"></script>
   </body>
 </html>

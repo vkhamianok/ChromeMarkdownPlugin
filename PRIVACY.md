@@ -28,8 +28,15 @@ run yourself, or leave the feature off; nothing is sent while it is off.
 ## Permissions
 
 - **storage** — to save your settings.
-- **Access to `.md` / `.markdown` pages and local files** — to render those
-  pages. The extension leaves a page alone unless Chrome shows it as plain text.
+- **scripting** — to run the renderer on Markdown pages of websites, only after
+  you allow website access.
+- **Local files** — Markdown files on disk are rendered once you turn on
+  Chrome's *Allow access to file URLs* for the extension.
+- **Website access (optional, off by default)** — requested only when you turn it
+  on. Host permissions cannot be limited by path, so Chrome asks for all sites,
+  but the extension runs only on addresses ending in `.md` or `.markdown`, and
+  leaves a page alone unless Chrome shows it as plain text. You can revoke it at
+  any time in the settings or on `chrome://extensions`.
 
 ## Contact
 

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markdown Viewer — Welcome</title>
+    <link rel="icon" href="../icons/favicon.svg" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Markdown Viewer is installed</h1>
+      <p class="lead">
+        Open any <code>.md</code> file in Chrome and it renders as a GitHub-styled page.
+        Choose where it should work:
+      </p>
+
+      <fieldset class="access">
+        <legend>Where to render</legend>
+
+        <div class="access-item">
+          <div>
+            <strong>Local files</strong> (file://)
+            <span id="file-access-state" class="access-state"></span>
+            <p id="file-access-hint" class="hint">
+              Chrome keeps local files off-limits until you turn on
+              <em>Allow access to file URLs</em> on the extension's card. Chrome
+              restarts the extension when you flip it, which closes this page.
+            </p>
+          </div>
+          <button type="button" id="file-access-open" hidden>Open extension card</button>
+        </div>
+
+        <label class="access-item">
+          <div>
+            <strong>Websites</strong> (http, https)
+            <p class="hint">
+              Chrome asks to allow access to all sites; the extension only acts on
+              pages whose address ends in <code>.md</code> or <code>.markdown</code>.
+            </p>
+          </div>
+          <input type="checkbox" id="web-access" class="switch" />
+        </label>
+      </fieldset>
+
+      <p class="hint">
+        You can change this and other options (theme, diagrams, text width) later in the
+        <a href="options.html">settings</a>.
+      </p>
+    </main>
+
+    <script src="access.js"></script>
+    <script src="access-ui.js"></script>
+  </body>
+</html>

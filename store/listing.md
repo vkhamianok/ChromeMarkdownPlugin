@@ -34,8 +34,10 @@ FEATURES
 PRIVATE BY DEFAULT
 Everything is rendered on your computer. No analytics, no tracking, no accounts. PlantUML is off by default; if you turn it on, the diagram text is sent to the PlantUML server set in the options (you can run your own).
 
-LOCAL FILES
-To open files from disk (file:///…), go to chrome://extensions → Markdown Viewer → Details and turn on "Allow access to file URLs".
+LOCAL FILES AND WEBSITES
+A welcome page after installation sets up where it works:
+• Local files (file:///…): turn on "Allow access to file URLs" on the extension's card; the welcome page opens it for you.
+• Websites: optional and off by default. Turn it on to render .md links served over http(s), such as raw.githubusercontent.com.
 
 Open source (MIT): https://github.com/vkhamianok/ChromeMarkdownPlugin
 ```
@@ -60,8 +62,18 @@ Display Markdown files (.md, .markdown) opened in the browser as formatted, GitH
 
 **Permission justifications:**
 
-- `storage`: Saves the user's display settings (theme, text width, enabled diagram types, PlantUML server address).
-- Host permissions (content script on `file:///*.md`, `*://*/*.md` and other Markdown extensions): The extension's only job is to render Markdown files, so it must run on pages whose URL ends in a Markdown extension, both local files and files served over http(s). It leaves the page untouched unless Chrome displays it as plain text.
+- `storage`:
+  ```
+  Saves the user's display settings: theme, text width, enabled diagram types and the PlantUML server address.
+  ```
+- `scripting`:
+  ```
+  Registers the Markdown renderer as a content script for website pages whose URL ends in .md or .markdown. This happens only after the user turns on website access, which is an optional host permission requested from the settings or welcome page; when the permission is removed, the script is unregistered.
+  ```
+- Host permission:
+  ```
+  The required content script runs only on local Markdown files (file:///*.md, *.markdown, *.mdown, *.mkd). Access to websites is an optional host permission (*://*/*), off by default and requested only when the user turns on "Websites" in the settings. Host permissions cannot be scoped by path, so the request covers all sites, but the renderer is registered only for URLs ending in .md or .markdown and leaves a page untouched unless Chrome displays it as plain text.
+  ```
 
 **Remote code:** No, I am not using remote code. All JavaScript (marked, DOMPurify, highlight.js, Mermaid) is bundled in the package. PlantUML diagrams, when enabled, are loaded as SVG images, not as code.
 

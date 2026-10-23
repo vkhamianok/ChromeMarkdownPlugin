@@ -9,7 +9,11 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "scripting"],
+  "optional_host_permissions": ["*://*/*"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
   "options_ui": {
     "page": "src/options.html",
     "open_in_tab": true
@@ -20,9 +24,7 @@
         "file:///*.md",
         "file:///*.markdown",
         "file:///*.mdown",
-        "file:///*.mkd",
-        "*://*/*.md",
-        "*://*/*.markdown"
+        "file:///*.mkd"
       ],
       "css": ["src/content.css"],
       "js": [
